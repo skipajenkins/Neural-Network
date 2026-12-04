@@ -3,7 +3,9 @@
 
 
 int main() {
-	//This is for a single neuron.
+	//This was for a single neuron.
+	//Now we have moer than one set of
+	//neurons.
 	
 	//
 	//Vector Declaration. 
