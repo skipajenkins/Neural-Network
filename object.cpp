@@ -16,9 +16,10 @@ class Layer_Dense{
 	//weights
 	Eigen::MatrixXd weights;
 	//
-	//number of biases
+	//biases
 	//
 	Eigen::RowVectorXd biases;
+	//
 	public:
 	//
 	//Set Value For Neuron and Input
@@ -39,17 +40,17 @@ class Layer_Dense{
 	//
 	//Dimension Of Matrix Weight
  	void size_of_weights(){
-		weights.resize(get_n_inputs(),get_n_neurons());
+		weights.resize(n_inputs,n_neurons);
 	}
 	//
 	//Dimension Of Matrix Biases 
  	void size_of_biases(){
-		biases.resize(1,get_n_neurons());
+		biases.resize(1,n_neurons);
 	}//
 	//Generate random values for the weight
 	void val_weight(std::mt19937& rng){
 		//
-		//Number should point towards 0.
+
 		std::normal_distribution<double> random_value(0.0,1.0);
 		//
 		//Loop through matrix and set each value.
@@ -73,6 +74,8 @@ class Layer_Dense{
 	
 	void initlializer(int n_inputs, int n_neurons, std::mt19937 rng){
 		set(n_neurons,n_inputs);
+		get_n_inputs();
+		get_n_neurons();
 		size_of_weights();
 		size_of_biases();
 		val_weight(rng);
@@ -83,7 +86,7 @@ class Layer_Dense{
 	Eigen::MatrixXd output;
 	output = inputs * weights;
 	output += output.rowwise() + biases;
-	return inputs;
+	return output;
 	}
 };
 
@@ -99,7 +102,7 @@ int main (){
 		 -1.5,2.7,3.3,-0.8;
 	Eigen::MatrixXd Layer_1_ouput;
 	Eigen::MatrixXd Layer_2_ouput;
-
+	//
 	//
 	//
 	//OLDER INITIALIZATION 
@@ -128,16 +131,16 @@ int main (){
 	//NEW INITLIAZATION
 	//Layer 1
 	Layer_Dense Layer_1;
-	Layer_1.initlializer(4,3,range);
+	std::cout<< "\nInput:\n"<<X;
+	Layer_1.initlializer(4,5,range);
 	Layer_1_ouput = Layer_1.forward(X);
 	std::cout<<"\nLayer_1_output:\n"<<Layer_1_ouput;
 
 	//Layer 2
 	//Layer_Dense Layer_2;
-	//Layer_2.initlializer(3,3,range);
+	//Layer_2.initlializer(5,2,range);
 	//Layer_2.forward(Layer_1_ouput);
 	//std::cout<<"\nLayer_2_output:\n"<<Layer_2_ouput;
-
 
 	return 0;
 }
