@@ -88,8 +88,8 @@ class Layer_Dense{
 		n_inputs(userInput),n_neurons(userNeurons){
 	size_of_weights();
 		size_of_biases();
-		get_n_inputs();
-		get_n_neurons();
+		//get_n_inputs();
+		//get_n_neurons();
 		val_weight(rnge);
 		print();	
 }	
