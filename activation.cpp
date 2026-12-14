@@ -13,8 +13,8 @@ int main(){
 	//Number if Columns
 	std::cout <<"Cols:\n"<< inputs.cols()<<std::endl ;
 	//
-	//Activation Function
-	//Rectiinear Function (relu)	
+	//Activation Function (RelU)
+	//Rectiinear Unit Function	
 	//Eigen::RowVectorXd results(1,8);
 	for (int i = 0; i < inputs.cols(); i++) {
 		if ((inputs.col(i).array()<= 0).all()) {
