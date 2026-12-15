@@ -3,6 +3,7 @@
 #import <random>
 
 
+//Layer_Density Class
 class Layer_Dense{
 	//
 	private:
@@ -47,7 +48,6 @@ class Layer_Dense{
 		biases = Eigen::RowVectorXd::Zero(n_neurons);
 	}//
 	
-	//Scale by .1
 	float scale = 0.1;
 	//
 	//Generate random values for the weight
@@ -101,6 +101,7 @@ class Layer_Dense{
 	}
 };
 
+//Rectilinear Function CLass
 class Activation_ReLU{
 	Eigen::MatrixXd output;
 	Eigen::MatrixXd forward(Eigen::MatrixXd inputs){
@@ -115,6 +116,10 @@ class Activation_ReLU{
  	return  output;
 }
 };
+
+//Function Declaration
+void create_data (int points, int classes);
+
 int main (){
 	//
 	//Initialization
@@ -169,3 +174,29 @@ int main (){
 
 	return 0;
 }
+
+//Function Definition
+void create_data(int points, int classes){
+
+		//Declaration
+		Eigen::RowVectorXd X;
+ 		Eigen::RowVectorXd Y;
+		//
+		X.resize(2,points*classes);
+		Y.resize(points * classes,0);
+
+		//Intialization
+		//X.setZero();
+		//Y.setZero();
+		
+		std::normal_distribution<double> random_value(0.0,1.0);
+		//
+		//Loop through matrix and set each value.
+		//for (Eigen::Index row = 0; row < weights.rows(); row++){
+		//	for (Eigen:: Index col = 0; col < weights.cols(); col++){
+		//		weights(row,col) = scale * random_value(rng);
+		//}
+	//}
+}
+
+
